@@ -32,7 +32,7 @@
     dock.autohide = true;
     dock.persistent-apps = [
       "/Applications/Zen.app"
-      "/Users/reid/Applications/Home Manager Apps/Ghostty.app"
+      "/Applications/Rex.app"
       "/System/Applications/Mail.app"
     ];
 
