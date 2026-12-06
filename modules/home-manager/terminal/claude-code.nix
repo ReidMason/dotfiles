@@ -60,6 +60,7 @@ let
         skills = {
           frontend-design = ../../../configs/claude/skills/frontend-design;
           unslop = ../../../configs/claude/skills/unslop;
+          start-task = ../../../configs/claude/skills/start-task;
         }
         // lib.listToAttrs (
           map (name: {
