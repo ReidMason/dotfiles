@@ -21,6 +21,11 @@ rex.bind("ctrl+space>down", "pane.focus", { direction = "down" })
 rex.bind("ctrl+space>up", "pane.focus", { direction = "up" })
 rex.bind("ctrl+space>right", "pane.focus", { direction = "right" })
 
+rex.bind("ctrl+h", "pane.focus", { direction = "left" })
+rex.bind("ctrl+j", "pane.focus", { direction = "down" })
+rex.bind("ctrl+k", "pane.focus", { direction = "up" })
+rex.bind("ctrl+l", "pane.focus", { direction = "right" })
+
 rex.bind("alt+3", "pane.send_key", { key = "shift+3" })
 rex.bind("alt+left", "pane.send_key", { key = "alt+b" })
 rex.bind("alt+right", "pane.send_key", { key = "alt+f" })
