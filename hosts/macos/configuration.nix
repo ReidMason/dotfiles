@@ -53,7 +53,10 @@
 
   homebrew = {
     enable = true;
-    casks = [ "voiceink" ];
+    casks = [
+      "voiceink"
+      "rex-app"
+    ];
     onActivation.cleanup = "none";
   };
 
