@@ -31,8 +31,8 @@
   system.defaults = {
     dock.autohide = true;
     dock.persistent-apps = [
-      "/Applications/Arc.app/"
-      "${pkgs-unstable.ghostty-bin}/Applications/Ghostty.app"
+      "/Applications/Zen.app"
+      "/Users/reid/Applications/Home Manager Apps/Ghostty.app"
       "/System/Applications/Mail.app"
     ];
 
@@ -57,7 +57,7 @@
       "voiceink"
       "rex-app"
     ];
-    onActivation.cleanup = "none";
+    onActivation.cleanup = "uninstall";
   };
 
   environment.systemPackages = [ pkgs.home-manager ];
