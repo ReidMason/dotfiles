@@ -25,7 +25,6 @@ let
 in
 {
   imports = map mkModule [
-    ./wezterm.nix
     ./firefox.nix
     ./ollama.nix
     ./obsidian.nix

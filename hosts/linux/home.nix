@@ -7,7 +7,6 @@
 
   home.packages = [ ];
 
-  wezterm.enable = true;
   tmux.enable = false;
 
   git.enable = true;

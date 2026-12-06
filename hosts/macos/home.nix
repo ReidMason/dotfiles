@@ -21,7 +21,6 @@
   terminal.enable = true;
   server-tools.enable = true;
 
-  wezterm.enable = true;
   tmux.enable = true;
   herdr.enable = true;
   rex.enable = true;

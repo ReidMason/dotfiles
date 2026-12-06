@@ -30,7 +30,7 @@ home-manager switch --flake ./flakes/darwin#user
 Each module can be enabled or disabled by setting the `enable` option to true or false in the `home.nix` file.
 
 ```nix
-wezterm.enable = false;
+neovim.enable = false;
 ```
 
 ## Updating
