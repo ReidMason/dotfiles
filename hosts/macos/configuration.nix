@@ -54,7 +54,6 @@
   homebrew = {
     enable = true;
     casks = [
-      "voiceink"
       "rex-app"
     ];
     onActivation.cleanup = "uninstall";
