@@ -32,6 +32,7 @@ in
     ./docker.nix
     ./ghostty.nix
     ./emacs.nix
+    ./handy.nix
   ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin (map mkModule [ ./jankyborders.nix ]);
 
   options.${module-name} = {
