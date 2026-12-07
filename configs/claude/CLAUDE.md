@@ -30,3 +30,4 @@ If a change could be `feat` or `refactor`, pick based on whether behavior change
 - Before branching or committing, check `git branch --show-current`
 - Branch new work from `origin/main`, not whatever is checked out
 - Never switch branches or merge in the primary checkout; use a worktree
+- Create worktrees at `~/worktrees/<repo>/<branch>` (home-relative, never next to the repo)
