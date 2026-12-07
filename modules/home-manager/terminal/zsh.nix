@@ -84,6 +84,8 @@
         "..." = "cd ../..";
         "...." = "cd ../../..";
 
+        cc = "claude";
+
         h = "cd ~";
 
         # System shortcuts
