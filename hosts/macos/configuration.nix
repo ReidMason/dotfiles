@@ -55,6 +55,7 @@
     enable = true;
     casks = [
       "rex-app"
+      "vorssaint"
     ];
     onActivation.cleanup = "uninstall";
   };
