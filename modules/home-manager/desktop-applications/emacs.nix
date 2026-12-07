@@ -1,7 +1,7 @@
 {
   config,
   lib,
-  pkgs,
+  pkgs, pkgs-unstable,
   ...
 }:
 let
@@ -13,10 +13,10 @@ in
 
   config = lib.mkIf cfg.enable {
     home.packages = [
-      pkgs.emacs
-      pkgs.fd
-      pkgs.ripgrep
-      pkgs.git
+      pkgs-unstable.emacs
+      pkgs-unstable.fd
+      pkgs-unstable.ripgrep
+      pkgs-unstable.git
     ];
 
     home.file.".config/doom".source = ../../../configs/doom;

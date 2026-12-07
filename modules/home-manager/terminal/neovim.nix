@@ -15,15 +15,15 @@ let
       home.packages = [
         pkgs-unstable.neovim
         pkgs-unstable.tree-sitter
-        pkgs.ripgrep
-        pkgs.lazygit
-        pkgs.clang
-        pkgs.lua
-        pkgs.lua-language-server
+        pkgs-unstable.ripgrep
+        pkgs-unstable.lazygit
+        pkgs-unstable.clang
+        pkgs-unstable.lua
+        pkgs-unstable.lua-language-server
 
         # nix tools
-        pkgs.nil
-        pkgs.nixfmt # Formatter
+        pkgs-unstable.nil
+        pkgs-unstable.nixfmt # Formatter
       ];
 
       home.sessionVariables = {

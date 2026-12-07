@@ -1,5 +1,6 @@
 {
   pkgs,
+  pkgs-unstable,
   config,
   lib,
   options,
@@ -13,6 +14,7 @@ let
     config = {
       programs.git = {
         enable = true;
+        package = pkgs-unstable.git;
         settings = {
           user = {
             name = "Reid Mason";

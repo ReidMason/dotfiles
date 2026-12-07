@@ -1,5 +1,5 @@
 {
-  pkgs,
+  pkgs, pkgs-unstable,
   lib,
   config,
   ...
@@ -28,7 +28,7 @@
     # Add nerd fonts to the system 
     fonts.fontconfig.enable = true;
     home.packages = [
-      pkgs.nerd-fonts.jetbrains-mono
+      pkgs-unstable.nerd-fonts.jetbrains-mono
     ];
   };
 }

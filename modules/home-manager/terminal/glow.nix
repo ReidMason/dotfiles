@@ -1,11 +1,11 @@
-{ pkgs, config, lib, options, parent-name, ... }:
+{ pkgs, pkgs-unstable, config, lib, options, parent-name, ... }:
 let
   module = {
     module-name = "glow";
     label = "Glow";
     config = {
       home.packages = [
-        pkgs.glow
+        pkgs-unstable.glow
       ];
     };
   };

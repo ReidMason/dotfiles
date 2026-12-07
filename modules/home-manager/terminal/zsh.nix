@@ -1,5 +1,5 @@
 {
-  pkgs,
+  pkgs, pkgs-unstable,
   lib,
   config,
   ...
@@ -58,10 +58,11 @@
     );
 
     home.packages = [
-      pkgs.zsh
+      pkgs-unstable.zsh
     ];
     programs.zsh = {
       enable = true;
+      package = pkgs-unstable.zsh;
       # Stop the dumb vi mode
       defaultKeymap = "emacs";
       syntaxHighlighting.enable = true;

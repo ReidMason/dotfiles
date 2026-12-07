@@ -1,11 +1,11 @@
-{ pkgs, config, lib, options, parent-name, ... }:
+{ pkgs, pkgs-unstable, config, lib, options, parent-name, ... }:
 let
   module = {
     module-name = "talosctl";
     label = "Talosctl";
     config = {
       home.packages = [
-        pkgs.talosctl
+        pkgs-unstable.talosctl
       ];
     };
   };

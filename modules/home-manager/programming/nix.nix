@@ -1,5 +1,5 @@
 {
-  pkgs,
+  pkgs, pkgs-unstable,
   config,
   lib,
   options,
@@ -12,7 +12,7 @@ let
     label = "Nix-language";
     config = {
       home.packages = [
-        pkgs.nixd
+        pkgs-unstable.nixd
       ];
     };
   };

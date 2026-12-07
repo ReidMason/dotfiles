@@ -1,4 +1,5 @@
 {
+  pkgs-unstable,
   config,
   lib,
   parent-name,
@@ -13,6 +14,7 @@ let
 
       programs.television = {
         enable = true;
+        package = pkgs-unstable.television;
         enableZshIntegration = true;
         channels = {
           sesh = {

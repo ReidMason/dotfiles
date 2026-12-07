@@ -1,11 +1,11 @@
-{pkgs, config, lib, options, parent-name, ...}:
+{pkgs, pkgs-unstable, config, lib, options, parent-name, ...}:
 let
 module = {
   module-name = "helm";
   label = "Helm";
   config = {
     home.packages = [
-      pkgs.kubernetes-helm
+      pkgs-unstable.kubernetes-helm
     ];
   };
 };

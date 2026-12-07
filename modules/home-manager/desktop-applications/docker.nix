@@ -1,5 +1,5 @@
 {
-  pkgs,
+  pkgs, pkgs-unstable,
   config,
   lib,
   options,
@@ -12,9 +12,9 @@ let
     label = "Docker";
     config = {
       home.packages = [
-        pkgs.docker-compose-language-service
-        pkgs.docker
-        pkgs.docker-compose
+        pkgs-unstable.docker-compose-language-service
+        pkgs-unstable.docker
+        pkgs-unstable.docker-compose
       ];
     };
   };

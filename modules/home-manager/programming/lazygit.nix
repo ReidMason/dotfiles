@@ -1,11 +1,11 @@
-{ pkgs, config, lib, options, parent-name, ... }:
+{ pkgs, pkgs-unstable, config, lib, options, parent-name, ... }:
 let
   module = {
     module-name = "lazygit";
     label = "Lazygit";
     config = {
-      home.packages = with pkgs; [
-        pkgs.lazygit
+      home.packages = with pkgs-unstable; [
+        pkgs-unstable.lazygit
       ];
     };
   };

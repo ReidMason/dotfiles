@@ -1,5 +1,5 @@
 {
-  pkgs,
+  pkgs, pkgs-unstable,
   config,
   lib,
   options,
@@ -12,10 +12,11 @@ let
     label = "Starship prompt";
     config = {
       home.packages = [
-        pkgs.starship
+        pkgs-unstable.starship
       ];
       programs.starship = {
         enable = true;
+        package = pkgs-unstable.starship;
         settings = {
           add_newline = false;
           format = pkgs.lib.concatStrings [

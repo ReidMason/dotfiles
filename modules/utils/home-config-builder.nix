@@ -1,17 +1,20 @@
 { system, host, inputs }:
 let
-  pkgs = import inputs.nixpkgs-unstable {
-    inherit system;
-    config = {
-      allowUnfree = true;
+  mkPkgs =
+    nixpkgs:
+    import nixpkgs {
+      inherit system;
+      config = {
+        allowUnfree = true;
+      };
     };
-  };
+  pkgs = mkPkgs inputs.nixpkgs;
+  pkgs-unstable = mkPkgs inputs.nixpkgs-unstable;
 in
 inputs.home-manager.lib.homeManagerConfiguration {
   inherit pkgs;
   extraSpecialArgs = {
-    inherit inputs pkgs;
-    pkgs-unstable = pkgs;
+    inherit inputs pkgs pkgs-unstable;
   };
   modules = [
     inputs.tmux-sessions.homeManagerModules.default

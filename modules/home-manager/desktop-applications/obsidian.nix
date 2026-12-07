@@ -5,7 +5,7 @@ let
     label = "Obsidian";
     config = {
       home.packages = [
-        pkgs.obsidian
+        pkgs-unstable.obsidian
       ];
     };
   };

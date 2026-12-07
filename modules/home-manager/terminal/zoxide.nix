@@ -1,13 +1,16 @@
-{ pkgs, config, lib, options, parent-name, ... }:
+{ pkgs, pkgs-unstable, config, lib, options, parent-name, ... }:
 let
   module = {
     module-name = "zoxide";
     label = "Zoxide";
     config = {
       home.packages = [
-        pkgs.zoxide
+        pkgs-unstable.zoxide
       ];
-      programs.zoxide.enable = true;
+      programs.zoxide = {
+        enable = true;
+        package = pkgs-unstable.zoxide;
+      };
       home.shellAliases = {
         cd = "z";
       };

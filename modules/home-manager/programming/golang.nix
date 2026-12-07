@@ -23,7 +23,7 @@ let
           gotools
           golangci-lint
         ]
-        ++ [ (lib.hiPrio pkgs.gcc) ];
+        ++ [ (lib.hiPrio pkgs-unstable.gcc) ];
     };
   };
 in

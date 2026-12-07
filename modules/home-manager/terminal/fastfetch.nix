@@ -1,5 +1,5 @@
 {
-  pkgs,
+  pkgs, pkgs-unstable,
   config,
   lib,
   options,
@@ -12,7 +12,7 @@ let
     label = "Fastfetch";
     config = {
       home.packages = [
-        pkgs.fastfetch
+        pkgs-unstable.fastfetch
       ];
     };
   };

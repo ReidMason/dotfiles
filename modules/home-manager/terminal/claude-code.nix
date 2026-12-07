@@ -1,5 +1,5 @@
 {
-  pkgs,
+  pkgs, pkgs-unstable,
   config,
   lib,
   parent-name,
@@ -55,7 +55,7 @@ let
     config = {
       programs.claude-code = {
         enable = true;
-        package = pkgs.claude-code;
+        package = pkgs-unstable.claude-code;
         context = ../../../configs/claude/CLAUDE.md;
         skills = {
           frontend-design = ../../../configs/claude/skills/frontend-design;

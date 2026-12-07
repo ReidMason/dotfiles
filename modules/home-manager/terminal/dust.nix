@@ -1,11 +1,11 @@
-{ pkgs, config, lib, options, parent-name, ... }:
+{ pkgs, pkgs-unstable, config, lib, options, parent-name, ... }:
 let
   module = {
     module-name = "dust";
     label = "Dust";
     config = {
       home.packages = [
-        pkgs.dust
+        pkgs-unstable.dust
       ];
     };
   };

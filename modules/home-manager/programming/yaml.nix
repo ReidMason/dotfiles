@@ -1,5 +1,5 @@
 {
-  pkgs,
+  pkgs, pkgs-unstable,
   config,
   lib,
   options,
@@ -11,8 +11,8 @@ let
     module-name = "yaml";
     label = "YAML";
     config = {
-      home.packages = with pkgs; [
-        pkgs.yaml-language-server
+      home.packages = with pkgs-unstable; [
+        pkgs-unstable.yaml-language-server
       ];
     };
   };

@@ -1,5 +1,5 @@
 {
-  pkgs,
+  pkgs, pkgs-unstable,
   config,
   lib,
   options,
@@ -11,7 +11,7 @@ let
     module-name = "typst";
     label = "Typst";
     config = {
-      home.packages = with pkgs; [
+      home.packages = with pkgs-unstable; [
         typst
         tinymist
       ];

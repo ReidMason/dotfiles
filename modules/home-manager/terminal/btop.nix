@@ -1,10 +1,10 @@
-{pkgs, config, lib, options, parent-name, ...}:
+{pkgs, pkgs-unstable, config, lib, options, parent-name, ...}:
 let
 module = {
   module-name = "btop";
   label = "Btop";
   config = {
-    home.packages = with pkgs; [
+    home.packages = with pkgs-unstable; [
       btop
     ];
 

@@ -1,5 +1,5 @@
 {
-  pkgs,
+  pkgs, pkgs-unstable,
   config,
   lib,
   parent-name,
@@ -11,7 +11,7 @@ let
     label = "Opencode";
     config = {
       home.packages = [
-        pkgs.opencode
+        pkgs-unstable.opencode
       ];
     };
   };

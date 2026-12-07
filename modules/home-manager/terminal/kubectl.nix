@@ -1,5 +1,5 @@
 {
-  pkgs,
+  pkgs, pkgs-unstable,
   config,
   lib,
   options,
@@ -12,8 +12,8 @@ let
     label = "Kubectl";
     config = {
       home.packages = [
-        pkgs.kubectl
-        pkgs.kubeseal
+        pkgs-unstable.kubectl
+        pkgs-unstable.kubeseal
       ];
       home.shellAliases = {
         k = "kubectl";

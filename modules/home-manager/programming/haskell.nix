@@ -4,7 +4,7 @@ module = {
   module-name = "haskell";
   label = "Haskell";
   config = {
-    home.packages = with pkgs; [
+    home.packages = with pkgs-unstable; [
       ghc
       cabal-install
       haskell-language-server

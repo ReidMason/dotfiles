@@ -1,11 +1,11 @@
-{ pkgs, config, lib, options, parent-name, ... }:
+{ pkgs, pkgs-unstable, config, lib, options, parent-name, ... }:
 let
   module = {
     module-name = "rsync";
     label = "Rsync";
     config = {
       home.packages = [
-        pkgs.rsync
+        pkgs-unstable.rsync
       ];
     };
   };

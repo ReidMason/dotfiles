@@ -1,11 +1,11 @@
-{pkgs, config, lib, options, parent-name, ...}:
+{pkgs, pkgs-unstable, config, lib, options, parent-name, ...}:
 let
 module = {
   module-name = "ansible";
   label = "Ansible";
   config = {
     home.packages = [
-      pkgs.ansible
+      pkgs-unstable.ansible
     ];
   };
 };

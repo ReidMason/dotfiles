@@ -1,6 +1,6 @@
 # Bluetooth cli for Macos
 {
-  pkgs,
+  pkgs, pkgs-unstable,
   config,
   lib,
   options,
@@ -12,7 +12,7 @@ let
     module-name = "blueutil";
     label = "Blueutil";
     config = {
-      home.packages = with pkgs; [
+      home.packages = with pkgs-unstable; [
         blueutil
       ];
     };

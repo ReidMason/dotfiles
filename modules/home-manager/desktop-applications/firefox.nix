@@ -1,11 +1,11 @@
-{pkgs, config, lib, options, parent-name, ...}:
+{pkgs, pkgs-unstable, config, lib, options, parent-name, ...}:
 let
 module = {
   module-name = "firefox";
   label = "Firefox";
   config = {
     home.packages = [
-      pkgs.firefox
+      pkgs-unstable.firefox
     ];
   };
 };

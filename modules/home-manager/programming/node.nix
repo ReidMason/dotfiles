@@ -12,7 +12,7 @@ let
     module-name = "node";
     label = "NodeJs";
     config = {
-      home.packages = with pkgs; [
+      home.packages = with pkgs-unstable; [
         nodejs
         pnpm
         prettierd

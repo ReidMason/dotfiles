@@ -1,5 +1,5 @@
 {
-  pkgs,
+  pkgs, pkgs-unstable,
   config,
   lib,
   options,
@@ -26,7 +26,7 @@ let
     label = "Herdr";
     config = {
       home.packages = [
-        pkgs.herdr
+        pkgs-unstable.herdr
       ];
 
       xdg.configFile."herdr/config.toml".text = ''

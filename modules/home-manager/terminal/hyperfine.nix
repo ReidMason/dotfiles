@@ -1,5 +1,5 @@
 {
-  pkgs,
+  pkgs, pkgs-unstable,
   config,
   lib,
   parent-name,
@@ -11,7 +11,7 @@ let
     label = "Hyperfine";
     config = {
       home.packages = [
-        pkgs.hyperfine
+        pkgs-unstable.hyperfine
       ];
     };
   };

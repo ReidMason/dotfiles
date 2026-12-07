@@ -1,11 +1,11 @@
-{ pkgs, config, lib, options, parent-name, ... }:
+{ pkgs, pkgs-unstable, config, lib, options, parent-name, ... }:
 let
   module = {
     module-name = "iperf";
     label = "Iperf";
     config = {
       home.packages = [
-        pkgs.iperf
+        pkgs-unstable.iperf
       ];
     };
   };
