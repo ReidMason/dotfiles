@@ -1,17 +1,9 @@
+{ pkgs-unstable, ... }:
 {
-  pkgs,
-  pkgs-unstable,
-  config,
-  lib,
-  options,
-  parent-name,
-  ...
-}:
-let
-  module = {
-    module-name = "git";
-    label = "Git";
-    config = {
+  name = "git";
+  label = "Git";
+  groups = [ "programming" "terminal" ];
+  config = {
       programs.git = {
         enable = true;
         package = pkgs-unstable.git;
@@ -30,17 +22,4 @@ let
         g = "git";
       };
     };
-  };
-in
-{
-  imports = [
-    (import ../module-setup.nix {
-      inherit
-        config
-        lib
-        parent-name
-        module
-        ;
-    })
-  ];
 }

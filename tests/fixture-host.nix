@@ -123,6 +123,14 @@ let
       bat.enable = false;
     }
   ];
+  programmingGroup = inspect [ { programming.enable = true; } ];
+  serverToolsGroup = inspect [ { server-tools.enable = true; } ];
+  golangCarvedOut = inspect [
+    {
+      programming.enable = true;
+      golang.enable = false;
+    }
+  ];
 in
 {
   "app enabled directly is enabled" = tmuxOnly.evaluates && tmuxOnly.isEnabled "tmux";
@@ -150,4 +158,11 @@ in
   "bat is enabled by the terminal group" = batViaGroup.isEnabled "bat";
   "bat can be carved out of the terminal group" =
     batCarvedOut.evaluates && !(batCarvedOut.isEnabled "bat");
+
+  "git is enabled by the programming group" = programmingGroup.isEnabled "git";
+  "git is enabled by the terminal group" = terminalGroup.isEnabled "git";
+  "golang is enabled by the programming group" = programmingGroup.isEnabled "golang";
+  "golang can be carved out of the programming group" =
+    golangCarvedOut.evaluates && !(golangCarvedOut.isEnabled "golang");
+  "helm is enabled by the server-tools group" = serverToolsGroup.isEnabled "helm";
 }
