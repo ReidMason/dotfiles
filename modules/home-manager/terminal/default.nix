@@ -46,7 +46,6 @@ in
       ./yazi.nix
       ./herdr.nix
       ./rex.nix
-      ./zsh.nix
       ./opencode.nix
       ./claude-code.nix
       ./hyperfine.nix

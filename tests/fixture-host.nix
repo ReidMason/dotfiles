@@ -132,6 +132,16 @@ let
     }
   ];
   jankyOn = inspect [ { jankyborders.enable = true; } ];
+  zshViaGroup = inspect [ { terminal.enable = true; } ];
+  zshCarvedOut = inspect [
+    {
+      terminal.enable = true;
+      zsh.enable = false;
+    }
+  ];
+  zshIdle = inspect [ ];
+  zshExplicit = inspect [ { zsh.enable = true; } ];
+  zshDefaults = inspect [ { zsh.enable = true; } ];
 in
 {
   "app enabled directly is enabled" = tmuxOnly.evaluates && tmuxOnly.isEnabled "tmux";
@@ -166,4 +176,14 @@ in
     emacsCarvedOut.evaluates && !(emacsCarvedOut.isEnabled "emacs");
   "obsidian is enabled by the desktop-applications group" = desktopGroup.isEnabled "obsidian";
   "jankyborders can be enabled on any platform" = jankyOn.isEnabled "jankyborders";
+  "zsh is enabled by the terminal group" = zshViaGroup.isEnabled "zsh";
+  "zsh can be carved out of the terminal group" = zshCarvedOut.evaluates && !(zshCarvedOut.isEnabled "zsh");
+  "zsh is off without the terminal group" = zshIdle.evaluates && !(zshIdle.isEnabled "zsh");
+  "zsh can be enabled explicitly" = zshExplicit.isEnabled "zsh";
+  "zsh settings keep their names and defaults" =
+    zshDefaults.evaluates
+    && !zshDefaults.hm.config.zsh.autoAttachToTmux
+    && zshDefaults.hm.config.zsh.vaultPath == null
+    && zshDefaults.hm.config.zsh.tmuxAttachSession == "default"
+    && map (s: s.name) zshDefaults.hm.config.zsh.tmuxBootstrapSessions == [ "default" ];
 }
