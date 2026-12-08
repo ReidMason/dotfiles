@@ -1,4 +1,9 @@
-{ system, host, inputs }:
+{
+  system,
+  host,
+  inputs,
+  hostModule ? ../../hosts/${host}/home.nix,
+}:
 let
   mkPkgs =
     nixpkgs:
@@ -18,7 +23,7 @@ inputs.home-manager.lib.homeManagerConfiguration {
   };
   modules = [
     inputs.tmux-sessions.homeManagerModules.default
-    ../../hosts/${host}/home.nix
+    hostModule
     ../home-manager
   ];
 }
