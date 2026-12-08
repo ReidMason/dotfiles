@@ -115,6 +115,14 @@
       ++ linuxHosts;
     in
     {
+      lib.fixtureHost = listToAttrs (
+        map (system: nameValuePair system (import ./tests/fixture-host.nix { inherit inputs system; })) [
+          "aarch64-darwin"
+          "x86_64-linux"
+          "aarch64-linux"
+        ]
+      );
+
       darwinConfigurations = {
         macos = darwin-config-builder {
           system = "aarch64-darwin";

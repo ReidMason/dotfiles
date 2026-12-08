@@ -7,10 +7,11 @@
 
   home.packages = [ ];
 
+  zsh.enable = true;
   tmux.enable = false;
 
   git.enable = true;
-  terminal-apps.neovim.enable = true;
+  neovim.enable = true;
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;

@@ -9,7 +9,6 @@
   home.packages = [];
 
   terminal.enable = true;
-  git.enable = true;
 
   nixpkgs.config.allowUnfree = true;
 }
