@@ -21,6 +21,7 @@
   firefox.enable = false;
   terminal.enable = true;
   server-tools.enable = true;
+  ansible.enable = false;
 
   tmux.enable = true;
   herdr.enable = true;
