@@ -11,7 +11,6 @@
 
   firefox.enable = true;
   terminal.enable = true;
-  git.enable = true;
   hyprland.enable = true;
 
   nixpkgs.config.allowUnfree = true;

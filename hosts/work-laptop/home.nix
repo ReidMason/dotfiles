@@ -15,7 +15,6 @@
 
   terminal.enable = true;
   zsh.autoAttachToTmux = false;
-  git.enable = true;
   golang.enable = true;
   node.enable = true;
   gh.enable = true;
