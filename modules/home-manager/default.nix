@@ -10,7 +10,6 @@ in
 {
   imports = [
     appLib.module
-    ./terminal
     ./server-tools
     ./desktop-environments
     ./programming
