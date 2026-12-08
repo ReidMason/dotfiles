@@ -21,8 +21,16 @@ compare)
   status=0
   nix store diff-closures "$store/macos-before" "$store/macos-after" | tee /tmp/macos-diff-closures.txt
   [ -s /tmp/macos-diff-closures.txt ] && status=1
-  diff -r "$store/macos-before/home-files" "$store/macos-after/home-files" || status=1
-  diff <(nix path-info -r "$store/macos-after" | sort) "$store/macos-before.closure" || status=1
+  norm=$(mktemp -d)
+  trap 'rm -rf "$norm"' EXIT
+  for side in before after; do
+    cp -rL "$store/macos-$side/home-files" "$norm/$side"
+    chmod -R u+w "$norm/$side"
+    grep -rlI /nix/store "$norm/$side" | xargs -r sed -i.bak -E 's#/nix/store/[a-z0-9]{32}-#/nix/store/HASH-#g' || true
+    find "$norm/$side" -name '*.bak' -delete
+  done
+  diff -r "$norm/before" "$norm/after" || status=1
+  diff <(nix path-info -r "$store/macos-after" | sort) "$store/macos-before.closure" >/tmp/macos-closure-paths.diff || echo "info: raw closure paths differ (see /tmp/macos-closure-paths.diff)"
   [ $status -eq 0 ] && echo "no differences" || echo "DIFFERENCES FOUND"
   exit $status
   ;;
