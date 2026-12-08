@@ -14,7 +14,6 @@ in
     ./server-tools
     ./desktop-environments
     ./programming
-    ./desktop-applications
   ]
   ++ map (path: appLib.mkApp (import path)) (appLib.discoverApps ./apps);
 

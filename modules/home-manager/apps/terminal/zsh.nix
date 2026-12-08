@@ -1,16 +1,16 @@
 {
-  pkgs, pkgs-unstable,
+  pkgs-unstable,
   lib,
   config,
   ...
 }:
 {
+  name = "zsh";
+  label = "Zsh";
+  groups = [ "terminal" ];
   options = {
-    zsh.enable = lib.mkEnableOption "Enable zsh" // {
-      default = true;
-    };
-    zsh.autoAttachToTmux = lib.mkEnableOption "Auto attach to Tmux session";
-    zsh.vaultPath = lib.mkOption {
+    autoAttachToTmux = lib.mkEnableOption "Auto attach to Tmux session";
+    vaultPath = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;
       description = ''
@@ -18,12 +18,12 @@
         created on bootstrap alongside `default`.
       '';
     };
-    zsh.tmuxAttachSession = lib.mkOption {
+    tmuxAttachSession = lib.mkOption {
       type = lib.types.str;
       default = "default";
       description = "Tmux session to attach to after bootstrapping.";
     };
-    zsh.tmuxBootstrapSessions = lib.mkOption {
+    tmuxBootstrapSessions = lib.mkOption {
       type = lib.types.listOf (
         lib.types.submodule {
           options = {
@@ -43,7 +43,7 @@
     };
   };
 
-  config = lib.mkIf config.zsh.enable {
+  config = {
     zsh.tmuxBootstrapSessions = lib.mkDefault (
       [
         {

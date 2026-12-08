@@ -16,6 +16,7 @@
   sketchybar.enable = false;
   ollama.enable = false;
   jankyborders.enable = false;
+  emacs.enable = false;
 
   firefox.enable = false;
   terminal.enable = true;
