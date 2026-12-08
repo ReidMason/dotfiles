@@ -158,6 +158,14 @@ let
   isDarwin = system == "aarch64-darwin" || system == "x86_64-darwin";
   terminalHost = inspect [ { terminal.enable = true; } ];
   blueutilDirect = inspect [ { blueutil.enable = true; } ];
+  programmingGroup = inspect [ { programming.enable = true; } ];
+  serverToolsGroup = inspect [ { server-tools.enable = true; } ];
+  golangCarvedOut = inspect [
+    {
+      programming.enable = true;
+      golang.enable = false;
+    }
+  ];
   desktopGroup = inspect [ { desktop-applications.enable = true; } ];
   emacsAlone = inspect [ { emacs.enable = true; } ];
   emacsCarvedOut = inspect [
@@ -220,6 +228,12 @@ in
   "bat can be carved out of the terminal group" =
     batCarvedOut.evaluates && !(batCarvedOut.isEnabled "bat");
 
+  "git is enabled by the programming group" = programmingGroup.isEnabled "git";
+  "git is enabled by the terminal group" = terminalGroup.isEnabled "git";
+  "golang is enabled by the programming group" = programmingGroup.isEnabled "golang";
+  "golang can be carved out of the programming group" =
+    golangCarvedOut.evaluates && !(golangCarvedOut.isEnabled "golang");
+  "helm is enabled by the server-tools group" = serverToolsGroup.isEnabled "helm";
   "emacs is enabled by the desktop-applications group" = desktopGroup.isEnabled "emacs";
   "emacs can be enabled on its own" = emacsAlone.isEnabled "emacs";
   "emacs can be carved out of the desktop-applications group" =

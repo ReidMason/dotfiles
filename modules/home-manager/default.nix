@@ -10,9 +10,6 @@ in
 {
   imports = [
     appLib.module
-    ./server-tools
-    ./desktop-environments
-    ./programming
   ]
   ++ map (path: appLib.mkApp (import path)) (appLib.discoverApps ./apps);
 

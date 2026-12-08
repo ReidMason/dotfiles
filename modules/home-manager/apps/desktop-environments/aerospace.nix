@@ -1,19 +1,13 @@
-{
-  pkgs,
-  pkgs-unstable,
-  config,
-  lib,
-  options,
-  parent-name,
-  ...
-}:
+{ pkgs-unstable, ... }:
 let
-  theme = import ../theme.nix;
+  theme = import ../../theme.nix;
   borderGap = builtins.ceil (theme.borderWidth / 2);
-  module = {
-    module-name = "aerospace";
-    label = "Aerospace";
-    config = {
+in
+{
+  name = "aerospace";
+  label = "Aerospace";
+  groups = [ "desktop-environments" ];
+  config = {
       programs.aerospace = {
         enable = true;
         package = pkgs-unstable.aerospace;
@@ -129,17 +123,4 @@ let
         };
       };
     };
-  };
-in
-{
-  imports = [
-    (import ../module-setup.nix {
-      inherit
-        config
-        lib
-        parent-name
-        module
-        ;
-    })
-  ];
 }

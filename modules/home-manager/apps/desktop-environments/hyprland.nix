@@ -1,8 +1,8 @@
-{pkgs, config, lib, options, parent-name, ...}:
-let
-module = {
-  module-name = "hyprland";
+{ ... }:
+{
+  name = "hyprland";
   label = "Hyprland";
+  groups = [ "desktop-environments" ];
   config = {
     programs.waybar = {
       enable = true;
@@ -69,10 +69,4 @@ module = {
       };
     };
   };
-};
-in
-{
-  imports = [
-    (import ../module-setup.nix { inherit config lib parent-name module; })
-  ];
 }
