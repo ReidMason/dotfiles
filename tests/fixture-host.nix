@@ -131,6 +131,25 @@ let
       golang.enable = false;
     }
   ];
+  desktopGroup = inspect [ { desktop-applications.enable = true; } ];
+  emacsAlone = inspect [ { emacs.enable = true; } ];
+  emacsCarvedOut = inspect [
+    {
+      desktop-applications.enable = true;
+      emacs.enable = false;
+    }
+  ];
+  jankyOn = inspect [ { jankyborders.enable = true; } ];
+  zshViaGroup = inspect [ { terminal.enable = true; } ];
+  zshCarvedOut = inspect [
+    {
+      terminal.enable = true;
+      zsh.enable = false;
+    }
+  ];
+  zshIdle = inspect [ ];
+  zshExplicit = inspect [ { zsh.enable = true; } ];
+  zshDefaults = inspect [ { zsh.enable = true; } ];
 in
 {
   "app enabled directly is enabled" = tmuxOnly.evaluates && tmuxOnly.isEnabled "tmux";
@@ -165,4 +184,20 @@ in
   "golang can be carved out of the programming group" =
     golangCarvedOut.evaluates && !(golangCarvedOut.isEnabled "golang");
   "helm is enabled by the server-tools group" = serverToolsGroup.isEnabled "helm";
+  "emacs is enabled by the desktop-applications group" = desktopGroup.isEnabled "emacs";
+  "emacs can be enabled on its own" = emacsAlone.isEnabled "emacs";
+  "emacs can be carved out of the desktop-applications group" =
+    emacsCarvedOut.evaluates && !(emacsCarvedOut.isEnabled "emacs");
+  "obsidian is enabled by the desktop-applications group" = desktopGroup.isEnabled "obsidian";
+  "jankyborders can be enabled on any platform" = jankyOn.isEnabled "jankyborders";
+  "zsh is enabled by the terminal group" = zshViaGroup.isEnabled "zsh";
+  "zsh can be carved out of the terminal group" = zshCarvedOut.evaluates && !(zshCarvedOut.isEnabled "zsh");
+  "zsh is off without the terminal group" = zshIdle.evaluates && !(zshIdle.isEnabled "zsh");
+  "zsh can be enabled explicitly" = zshExplicit.isEnabled "zsh";
+  "zsh settings keep their names and defaults" =
+    zshDefaults.evaluates
+    && !zshDefaults.hm.config.zsh.autoAttachToTmux
+    && zshDefaults.hm.config.zsh.vaultPath == null
+    && zshDefaults.hm.config.zsh.tmuxAttachSession == "default"
+    && map (s: s.name) zshDefaults.hm.config.zsh.tmuxBootstrapSessions == [ "default" ];
 }

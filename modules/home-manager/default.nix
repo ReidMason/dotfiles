@@ -11,7 +11,6 @@ in
   imports = [
     appLib.module
     ./terminal
-    ./desktop-applications
   ]
   ++ map (path: appLib.mkApp (import path)) (appLib.discoverApps ./apps);
 
