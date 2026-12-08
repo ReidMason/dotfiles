@@ -123,6 +123,15 @@ let
       bat.enable = false;
     }
   ];
+  desktopGroup = inspect [ { desktop-applications.enable = true; } ];
+  emacsAlone = inspect [ { emacs.enable = true; } ];
+  emacsCarvedOut = inspect [
+    {
+      desktop-applications.enable = true;
+      emacs.enable = false;
+    }
+  ];
+  jankyOn = inspect [ { jankyborders.enable = true; } ];
 in
 {
   "app enabled directly is enabled" = tmuxOnly.evaluates && tmuxOnly.isEnabled "tmux";
@@ -150,4 +159,11 @@ in
   "bat is enabled by the terminal group" = batViaGroup.isEnabled "bat";
   "bat can be carved out of the terminal group" =
     batCarvedOut.evaluates && !(batCarvedOut.isEnabled "bat");
+
+  "emacs is enabled by the desktop-applications group" = desktopGroup.isEnabled "emacs";
+  "emacs can be enabled on its own" = emacsAlone.isEnabled "emacs";
+  "emacs can be carved out of the desktop-applications group" =
+    emacsCarvedOut.evaluates && !(emacsCarvedOut.isEnabled "emacs");
+  "obsidian is enabled by the desktop-applications group" = desktopGroup.isEnabled "obsidian";
+  "jankyborders can be enabled on any platform" = jankyOn.isEnabled "jankyborders";
 }
