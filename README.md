@@ -25,12 +25,48 @@ home-manager switch --flake ./flakes/darwin
 home-manager switch --flake ./flakes/darwin#user
 ```
 
-## Editing
+## Apps, Groups and Hosts
 
-Each module can be enabled or disabled by setting the `enable` option to true or false in the `home.nix` file.
+An **App** is one toggleable unit of config (tmux, git, ...). A **Group** is a named set of Apps. A **Host** (`hosts/<name>/home.nix`) chooses what is enabled. See `GLOSSARY.md` and `docs/adr/0001-apps-declare-their-groups.md`.
+
+### Configuring a Host
+
+Everything is off by default. Switch on a Group, a single App, or both; an explicit App setting always wins.
 
 ```nix
-neovim.enable = false;
+terminal.enable = true; # every App in the terminal Group
+git.enable = true;      # one App, no Group needed
+tmux.enable = false;    # carve an App out of an enabled Group
+```
+
+### Adding an App
+
+Create one file under `modules/home-manager/apps/` (the subfolder is only for organisation). It is auto-discovered, so there is nothing to register.
+
+```nix
+{ pkgs-unstable, ... }:
+{
+  name = "bat";                  # option name, must be unique: bat.enable
+  label = "Bat";
+  groups = [ "terminal" ];       # zero or more Groups
+  options = { };                 # optional extra options
+  config = {
+    home.packages = [ pkgs-unstable.bat ];
+  };
+}
+```
+
+Use `pkgs-unstable` for packages, and gate platform-specific config with `lib.mkIf` so the App is a no-op elsewhere.
+
+### Adding a Group
+
+Add its name to `groups` in `modules/home-manager/app-lib.nix`. That creates `<group>.enable`. Then list it in the `groups` of any App that belongs to it. An unknown or mistyped Group fails evaluation.
+
+### Checks
+
+```bash
+tests/run.sh                  # fixture Host tests
+tests/macos-baseline.sh compare  # macOS build vs captured baseline
 ```
 
 ## Updating
