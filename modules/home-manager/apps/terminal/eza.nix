@@ -1,8 +1,15 @@
-{pkgs, pkgs-unstable, config, lib, options, parent-name, ...}:
-let
-module = {
-  module-name = "eza";
+{
+  pkgs,
+  pkgs-unstable,
+  config,
+  lib,
+  inputs,
+  ...
+}:
+{
+  name = "eza";
   label = "Eza";
+  groups = [ "terminal" ];
   config = {
     home.packages = with pkgs-unstable; [
       eza
@@ -14,10 +21,4 @@ module = {
       tree = "eza --tree --icons --no-user --no-time --group-directories-first";
     };
   };
-};
-in
-{
-  imports = [
-    (import ../module-setup.nix { inherit config lib parent-name module; })
-  ];
 }

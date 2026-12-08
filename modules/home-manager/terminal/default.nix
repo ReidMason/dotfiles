@@ -24,36 +24,5 @@ let
     };
 in
 {
-  imports =
-    map mkModule [
-      ./starship.nix
-      ./cursor-cli.nix
-      ./eza.nix
-      ./tmux.nix
-      ./btop.nix
-      ./neovim.nix
-      ./sysbench.nix
-      ./dust.nix
-      ./glow.nix
-      ./zoxide.nix
-      ./kubectl.nix
-      ./iperf.nix
-      ./rsync.nix
-      ./fastfetch.nix
-      ./talosctl.nix
-      ./just.nix
-      ./television.nix
-      ./yazi.nix
-      ./herdr.nix
-      ./rex.nix
-      ./zsh.nix
-      ./opencode.nix
-      ./claude-code.nix
-      ./hyperfine.nix
-    ]
-    ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin (
-      map mkModule [
-        ./blueutil.nix
-      ]
-    );
+  imports = map mkModule [ ./zsh.nix ];
 }

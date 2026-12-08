@@ -123,8 +123,25 @@ let
       bat.enable = false;
     }
   ];
+  terminalApps = [
+    "blueutil" "btop" "claude-code" "cursor-cli" "dust" "eza" "fastfetch" "glow" "herdr" "hyperfine"
+    "iperf" "just" "kubectl" "neovim" "opencode" "rex" "rsync" "starship" "sysbench" "talosctl"
+    "television" "tmux" "yazi" "zoxide"
+  ];
+  isDarwin = system == "aarch64-darwin" || system == "x86_64-darwin";
+  terminalHost = inspect [ { terminal.enable = true; } ];
+  blueutilDirect = inspect [ { blueutil.enable = true; } ];
 in
 {
+  "terminal apps are declared in the terminal group" = builtins.all (
+    app: terminalHost.hm.config.dotfiles.appGroups.${app} or [ ] == [ "terminal" ]
+  ) terminalApps;
+  "terminal group enables every terminal app" = builtins.all (app: terminalHost.isEnabled app) terminalApps;
+  "blueutil can be enabled on any platform" =
+    blueutilDirect.evaluates
+    && blueutilDirect.hm.config.home.packages != [ ]
+    && (builtins.any (p: (p.pname or "") == "blueutil") blueutilDirect.hm.config.home.packages == isDarwin);
+
   "app enabled directly is enabled" = tmuxOnly.evaluates && tmuxOnly.isEnabled "tmux";
   "app not requested stays disabled" = nothing.evaluates && !(nothing.isEnabled "tmux");
   "group enables its apps" = terminalGroup.evaluates && terminalGroup.isEnabled "tmux";
