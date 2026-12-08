@@ -27,7 +27,6 @@ in
   imports =
     map mkModule [
       ./starship.nix
-      ./bat.nix
       ./cursor-cli.nix
       ./eza.nix
       ./tmux.nix
@@ -57,8 +56,4 @@ in
         ./blueutil.nix
       ]
     );
-
-  options.${module-name} = {
-    enable = lib.mkEnableOption "Enable all terminal apps";
-  };
 }

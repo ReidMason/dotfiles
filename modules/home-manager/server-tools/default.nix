@@ -17,8 +17,4 @@ in
     ./terraform.nix
     ./hashicorp-vault.nix
   ];
-
-  options.${module-name} = {
-    enable = lib.mkEnableOption "Server tools";
-  };
 }

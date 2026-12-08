@@ -4,14 +4,19 @@
   config,
   ...
 }:
+let
+  appLib = import ./app-lib.nix { inherit lib; };
+in
 {
   imports = [
+    appLib.module
     ./terminal
     ./server-tools
     ./desktop-environments
     ./programming
     ./desktop-applications
-  ];
+  ]
+  ++ map (path: appLib.mkApp (import path)) (appLib.discoverApps ./apps);
 
   options.dotfilesDir = lib.mkOption {
     type = lib.types.str;

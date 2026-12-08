@@ -15,8 +15,4 @@ in
     ./hyprland.nix
     ./aerospace.nix
   ];
-
-  options.${module-name} = {
-    enable = lib.mkEnableOption "Enable all desktop environments";
-  };
 }

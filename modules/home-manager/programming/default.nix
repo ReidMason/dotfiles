@@ -26,8 +26,4 @@ in
     ./yaml.nix
     ./typst.nix
   ];
-
-  options.${module-name} = {
-    enable = lib.mkEnableOption "Enable all programming tools";
-  };
 }

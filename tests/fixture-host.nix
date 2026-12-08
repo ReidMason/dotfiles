@@ -1,39 +1,153 @@
 { inputs, system }:
 let
   utils = import ../modules/utils;
+  appLib = import ../modules/home-manager/app-lib.nix { inherit (inputs.nixpkgs) lib; };
+
+  alpha =
+    { ... }:
+    {
+      name = "alpha";
+      label = "Alpha";
+      groups = [ "terminal" ];
+      config = { };
+    };
+  multi =
+    { ... }:
+    {
+      name = "multi";
+      label = "Multi";
+      groups = [
+        "terminal"
+        "programming"
+      ];
+      config = { };
+    };
+  withOptions =
+    { lib, ... }:
+    {
+      name = "withopts";
+      label = "With options";
+      groups = [ ];
+      options.flavour = lib.mkOption {
+        type = lib.types.str;
+        default = "plain";
+      };
+      config = { };
+    };
+  darwinOnly =
+    { lib, pkgs, ... }:
+    {
+      name = "darwinonly";
+      label = "Darwin only";
+      groups = [ ];
+      config = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+        home.file.darwin-only.text = "darwin";
+      };
+    };
+  miscased =
+    { ... }:
+    {
+      name = "miscased";
+      label = "Miscased";
+      groups = [ "Terminal" ];
+      config = { };
+    };
+  unknownGroup =
+    { ... }:
+    {
+      name = "unknowngroup";
+      label = "Unknown group";
+      groups = [ "no-such-group" ];
+      config = { };
+    };
 
   evalHost =
-    module:
+    modules:
     utils.home-config-builder {
       inherit inputs system;
       host = "fixture";
       hostModule = {
-        imports = [
-          ./fixtures/base.nix
-          module
-        ];
+        imports = [ ./fixtures/base.nix ] ++ modules;
       };
     };
 
   inspect =
-    module:
+    modules:
     let
-      hm = evalHost module;
+      hm = evalHost modules;
       evaluates = (builtins.tryEval (builtins.deepSeq hm.activationPackage.drvPath true)).success;
     in
     {
-      inherit evaluates;
+      inherit evaluates hm;
       isEnabled = app: evaluates && hm.config.${app}.enable;
     };
 
-  tmuxOnly = inspect { tmux.enable = true; };
-  terminalGroup = inspect { terminal.enable = true; };
-  nothing = inspect { };
-  undeclared = inspect { no-such-app.enable = true; };
+  apps = map appLib.mkApp;
+
+  tmuxOnly = inspect [ { tmux.enable = true; } ];
+  terminalGroup = inspect [ { terminal.enable = true; } ];
+  nothing = inspect [ ];
+  undeclared = inspect [ { no-such-app.enable = true; } ];
+
+  alphaGroupOn = inspect (apps [ alpha ] ++ [ { terminal.enable = true; } ]);
+  alphaCarvedOut = inspect (
+    apps [ alpha ]
+    ++ [
+      {
+        terminal.enable = true;
+        alpha.enable = false;
+      }
+    ]
+  );
+  alphaExplicit = inspect (apps [ alpha ] ++ [ { alpha.enable = true; } ]);
+  alphaIdle = inspect (apps [ alpha ]);
+  multiViaSecond = inspect (apps [ multi ] ++ [ { programming.enable = true; } ]);
+  multiNoGroup = inspect (apps [ multi ]);
+  withOptionsOn = inspect (
+    apps [ withOptions ]
+    ++ [
+      {
+        withopts.enable = true;
+        withopts.flavour = "spicy";
+      }
+    ]
+  );
+  darwinOnlyOn = inspect (apps [ darwinOnly ] ++ [ { darwinonly.enable = true; } ]);
+  miscasedGroup = inspect (apps [ miscased ] ++ [ { miscased.enable = true; } ]);
+  unknownGroupApp = inspect (apps [ unknownGroup ] ++ [ { unknowngroup.enable = true; } ]);
+  duplicate = inspect (apps [ alpha alpha ] ++ [ { alpha.enable = true; } ]);
+  batViaGroup = inspect [ { terminal.enable = true; } ];
+  batCarvedOut = inspect [
+    {
+      terminal.enable = true;
+      bat.enable = false;
+    }
+  ];
 in
 {
   "app enabled directly is enabled" = tmuxOnly.evaluates && tmuxOnly.isEnabled "tmux";
   "app not requested stays disabled" = nothing.evaluates && !(nothing.isEnabled "tmux");
   "group enables its apps" = terminalGroup.evaluates && terminalGroup.isEnabled "tmux";
   "undeclared option fails evaluation" = !undeclared.evaluates;
+
+  "group enables a declared app" = alphaGroupOn.isEnabled "alpha";
+  "declared app is off by default" = alphaIdle.evaluates && !(alphaIdle.isEnabled "alpha");
+  "explicit false carves an app out of an enabled group" =
+    alphaCarvedOut.evaluates && !(alphaCarvedOut.isEnabled "alpha");
+  "explicit true works with no group on" = alphaExplicit.isEnabled "alpha";
+  "multi-group app is on if its second group is on" = multiViaSecond.isEnabled "multi";
+  "multi-group app is off when none of its groups is on" =
+    multiNoGroup.evaluates && !(multiNoGroup.isEnabled "multi");
+  "extra options merge next to enable" =
+    withOptionsOn.isEnabled "withopts" && withOptionsOn.hm.config.withopts.flavour == "spicy";
+  "darwin-only app is a no-op where the platform differs" =
+    darwinOnlyOn.evaluates
+    && darwinOnlyOn.hm.config.home.file ? darwin-only == (system == "aarch64-darwin" || system == "x86_64-darwin");
+  "wrongly capitalised group fails evaluation" = !miscasedGroup.evaluates;
+  "unknown group fails evaluation" = !unknownGroupApp.evaluates;
+  "duplicate app name fails evaluation" = !duplicate.evaluates;
+
+  "bat is enabled by the terminal group" = batViaGroup.isEnabled "bat";
+  "bat can be carved out of the terminal group" =
+    batCarvedOut.evaluates && !(batCarvedOut.isEnabled "bat");
 }
