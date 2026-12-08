@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 # Usage: tests/macos-baseline.sh capture|compare
-# capture: build the macos Host and record it as the baseline (run on pre-refactor code).
-# compare: build the macos Host now and diff against the baseline; exit non-zero on differences.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 store=${BASELINE_DIR:-$HOME/.cache/dotfiles-baseline}
@@ -12,9 +10,10 @@ case "${1:-}" in
 capture)
   nix build "$attr" -o "$store/macos-before"
   nix path-info -r "$store/macos-before" | sort >"$store/macos-before.closure"
+  git rev-parse HEAD >"$store/macos-before.commit"
   ln -sfn "$store/macos-before" /tmp/macos-before
   cp "$store/macos-before.closure" /tmp/macos-before.closure
-  echo "baseline: $store/macos-before (also /tmp/macos-before)"
+  echo "baseline: $store/macos-before at $(cat "$store/macos-before.commit") (also /tmp/macos-before)"
   ;;
 compare)
   nix build "$attr" -o "$store/macos-after"

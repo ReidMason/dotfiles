@@ -1,11 +1,4 @@
-{
-  pkgs,
-  pkgs-unstable,
-  config,
-  lib,
-  inputs,
-  ...
-}:
+{ pkgs-unstable, config, ... }:
 {
   name = "yazi";
   label = "Yazi";

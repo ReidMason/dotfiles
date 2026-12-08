@@ -115,7 +115,7 @@
       ++ linuxHosts;
     in
     {
-      lib.fixtureHostTests = listToAttrs (
+      lib.fixtureHost = listToAttrs (
         map (system: nameValuePair system (import ./tests/fixture-host.nix { inherit inputs system; })) [
           "aarch64-darwin"
           "x86_64-linux"

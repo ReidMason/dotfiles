@@ -1,11 +1,4 @@
-{
-  pkgs,
-  pkgs-unstable,
-  config,
-  lib,
-  inputs,
-  ...
-}:
+{ config, ... }:
 {
   name = "rex";
   label = "Rex";

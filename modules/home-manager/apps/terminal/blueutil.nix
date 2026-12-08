@@ -1,12 +1,5 @@
 # Bluetooth cli for Macos
-{
-  pkgs,
-  pkgs-unstable,
-  config,
-  lib,
-  inputs,
-  ...
-}:
+{ pkgs, pkgs-unstable, config, lib, ... }:
 {
   name = "blueutil";
   label = "Blueutil";

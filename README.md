@@ -65,7 +65,8 @@ Add its name to `groups` in `modules/home-manager/app-lib.nix`. That creates `<g
 ### Checks
 
 ```bash
-tests/run.sh                  # fixture Host tests
+tests/run.sh                     # fixture Host tests
+tests/eval-all-hosts.sh          # every homeConfiguration evaluates
 tests/macos-baseline.sh compare  # macOS build vs captured baseline
 ```
 

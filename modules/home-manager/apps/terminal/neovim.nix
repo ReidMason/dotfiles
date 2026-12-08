@@ -1,11 +1,4 @@
-{
-  pkgs,
-  pkgs-unstable,
-  config,
-  lib,
-  inputs,
-  ...
-}:
+{ pkgs-unstable, config, lib, ... }:
 {
   name = "neovim";
   label = "Neovim";

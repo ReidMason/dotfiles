@@ -1,11 +1,4 @@
-{
-  pkgs,
-  pkgs-unstable,
-  config,
-  lib,
-  inputs,
-  ...
-}:
+{ pkgs, pkgs-unstable, config, ... }:
 {
   name = "starship";
   label = "Starship prompt";
@@ -41,11 +34,6 @@
         hostname = {
           ssh_only = true;
         };
-        # nix_shell = {
-        #   symbol = "󱄅 ";
-        #   format = "[$symbol$state( \($name\))]($style) ";
-        #   heuristic = true;
-        # };
         fill = {
           symbol = " ";
         };

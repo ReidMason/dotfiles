@@ -1,11 +1,4 @@
-{
-  pkgs,
-  pkgs-unstable,
-  config,
-  lib,
-  inputs,
-  ...
-}:
+{ pkgs, pkgs-unstable, config, lib, ... }:
 let
   tabKeys = {
     j = 1;

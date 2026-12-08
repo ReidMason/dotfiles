@@ -122,7 +122,6 @@ let
     ]
     ++ [ { alpha.enable = true; } ]
   );
-  batViaGroup = inspect [ { terminal.enable = true; } ];
   batCarvedOut = inspect [
     {
       terminal.enable = true;
@@ -156,7 +155,6 @@ let
     "zoxide"
   ];
   isDarwin = system == "aarch64-darwin" || system == "x86_64-darwin";
-  terminalHost = inspect [ { terminal.enable = true; } ];
   blueutilDirect = inspect [ { blueutil.enable = true; } ];
   programmingGroup = inspect [ { programming.enable = true; } ];
   serverToolsGroup = inspect [ { server-tools.enable = true; } ];
@@ -175,7 +173,6 @@ let
     }
   ];
   jankyOn = inspect [ { jankyborders.enable = true; } ];
-  zshViaGroup = inspect [ { terminal.enable = true; } ];
   zshCarvedOut = inspect [
     {
       terminal.enable = true;
@@ -184,71 +181,74 @@ let
   ];
   zshIdle = inspect [ ];
   zshExplicit = inspect [ { zsh.enable = true; } ];
-  zshDefaults = inspect [ { zsh.enable = true; } ];
+  gitAlone = inspect [ { git.enable = true; } ];
 in
 {
-  "terminal apps are declared in the terminal group" = builtins.all (
-    app: terminalHost.hm.config.dotfiles.appGroups.${app} or [ ] == [ "terminal" ]
-  ) terminalApps;
-  "terminal group enables every terminal app" = builtins.all (
-    app: terminalHost.isEnabled app
-  ) terminalApps;
-  "blueutil can be enabled on any platform" =
-    blueutilDirect.evaluates
-    && blueutilDirect.hm.config.home.packages != [ ]
-    && (
-      builtins.any (p: (p.pname or "") == "blueutil") blueutilDirect.hm.config.home.packages == isDarwin
-    );
+  probes.duplicateApp = duplicate.hm.activationPackage.drvPath;
 
-  "app enabled directly is enabled" = tmuxOnly.evaluates && tmuxOnly.isEnabled "tmux";
-  "app not requested stays disabled" = nothing.evaluates && !(nothing.isEnabled "tmux");
-  "group enables its apps" = terminalGroup.evaluates && terminalGroup.isEnabled "tmux";
-  "undeclared option fails evaluation" = !undeclared.evaluates;
+  tests = {
+    "terminal apps are declared in the terminal group" = builtins.all (
+      app: terminalGroup.hm.config.dotfiles.appGroups.${app} or [ ] == [ "terminal" ]
+    ) terminalApps;
+    "terminal group enables every terminal app" = builtins.all (
+      app: terminalGroup.isEnabled app
+    ) terminalApps;
+    "blueutil can be enabled on any platform" =
+      blueutilDirect.evaluates
+      && blueutilDirect.hm.config.home.packages != [ ]
+      && (
+        builtins.any (p: (p.pname or "") == "blueutil") blueutilDirect.hm.config.home.packages == isDarwin
+      );
 
-  "group enables a declared app" = alphaGroupOn.isEnabled "alpha";
-  "declared app is off by default" = alphaIdle.evaluates && !(alphaIdle.isEnabled "alpha");
-  "explicit false carves an app out of an enabled group" =
-    alphaCarvedOut.evaluates && !(alphaCarvedOut.isEnabled "alpha");
-  "explicit true works with no group on" = alphaExplicit.isEnabled "alpha";
-  "multi-group app is on if its second group is on" = multiViaSecond.isEnabled "multi";
-  "multi-group app is off when none of its groups is on" =
-    multiNoGroup.evaluates && !(multiNoGroup.isEnabled "multi");
-  "extra options merge next to enable" =
-    withOptionsOn.isEnabled "withopts" && withOptionsOn.hm.config.withopts.flavour == "spicy";
-  "darwin-only app is a no-op where the platform differs" =
-    darwinOnlyOn.evaluates
-    &&
-      darwinOnlyOn.hm.config.home.file ? darwin-only
-      == (system == "aarch64-darwin" || system == "x86_64-darwin");
-  "wrongly capitalised group fails evaluation" = !miscasedGroup.evaluates;
-  "unknown group fails evaluation" = !unknownGroupApp.evaluates;
-  "duplicate app name fails evaluation" = !duplicate.evaluates;
+    "app enabled directly is enabled" = tmuxOnly.evaluates && tmuxOnly.isEnabled "tmux";
+    "app not requested stays disabled" = nothing.evaluates && !(nothing.isEnabled "tmux");
+    "group enables its apps" = terminalGroup.evaluates && terminalGroup.isEnabled "tmux";
+    "undeclared option fails evaluation" = !undeclared.evaluates;
 
-  "bat is enabled by the terminal group" = batViaGroup.isEnabled "bat";
-  "bat can be carved out of the terminal group" =
-    batCarvedOut.evaluates && !(batCarvedOut.isEnabled "bat");
+    "group enables a declared app" = alphaGroupOn.isEnabled "alpha";
+    "declared app is off by default" = alphaIdle.evaluates && !(alphaIdle.isEnabled "alpha");
+    "explicit false carves an app out of an enabled group" =
+      alphaCarvedOut.evaluates && !(alphaCarvedOut.isEnabled "alpha");
+    "explicit true works with no group on" = alphaExplicit.isEnabled "alpha";
+    "multi-group app is on if its second group is on" = multiViaSecond.isEnabled "multi";
+    "multi-group app is off when none of its groups is on" =
+      multiNoGroup.evaluates && !(multiNoGroup.isEnabled "multi");
+    "extra options merge next to enable" =
+      withOptionsOn.isEnabled "withopts" && withOptionsOn.hm.config.withopts.flavour == "spicy";
+    "darwin-only app is a no-op where the platform differs" =
+      darwinOnlyOn.evaluates && darwinOnlyOn.hm.config.home.file ? darwin-only == isDarwin;
+    "wrongly capitalised group fails evaluation" = !miscasedGroup.evaluates;
+    "unknown group fails evaluation" = !unknownGroupApp.evaluates;
+    "duplicate app name fails evaluation" = !duplicate.evaluates;
 
-  "git is enabled by the programming group" = programmingGroup.isEnabled "git";
-  "git is enabled by the terminal group" = terminalGroup.isEnabled "git";
-  "golang is enabled by the programming group" = programmingGroup.isEnabled "golang";
-  "golang can be carved out of the programming group" =
-    golangCarvedOut.evaluates && !(golangCarvedOut.isEnabled "golang");
-  "helm is enabled by the server-tools group" = serverToolsGroup.isEnabled "helm";
-  "emacs is enabled by the desktop-applications group" = desktopGroup.isEnabled "emacs";
-  "emacs can be enabled on its own" = emacsAlone.isEnabled "emacs";
-  "emacs can be carved out of the desktop-applications group" =
-    emacsCarvedOut.evaluates && !(emacsCarvedOut.isEnabled "emacs");
-  "obsidian is enabled by the desktop-applications group" = desktopGroup.isEnabled "obsidian";
-  "jankyborders can be enabled on any platform" = jankyOn.isEnabled "jankyborders";
-  "zsh is enabled by the terminal group" = zshViaGroup.isEnabled "zsh";
-  "zsh can be carved out of the terminal group" =
-    zshCarvedOut.evaluates && !(zshCarvedOut.isEnabled "zsh");
-  "zsh is off without the terminal group" = zshIdle.evaluates && !(zshIdle.isEnabled "zsh");
-  "zsh can be enabled explicitly" = zshExplicit.isEnabled "zsh";
-  "zsh settings keep their names and defaults" =
-    zshDefaults.evaluates
-    && !zshDefaults.hm.config.zsh.autoAttachToTmux
-    && zshDefaults.hm.config.zsh.vaultPath == null
-    && zshDefaults.hm.config.zsh.tmuxAttachSession == "default"
-    && map (s: s.name) zshDefaults.hm.config.zsh.tmuxBootstrapSessions == [ "default" ];
+    "bat is enabled by the terminal group" = terminalGroup.isEnabled "bat";
+    "bat can be carved out of the terminal group" =
+      batCarvedOut.evaluates && !(batCarvedOut.isEnabled "bat");
+
+    "git is enabled by the programming group" = programmingGroup.isEnabled "git";
+    "git is enabled by the terminal group" = terminalGroup.isEnabled "git";
+    "git can be enabled without its groups" =
+      gitAlone.isEnabled "git" && !(gitAlone.isEnabled "tmux") && !(gitAlone.isEnabled "golang");
+    "golang is enabled by the programming group" = programmingGroup.isEnabled "golang";
+    "golang can be carved out of the programming group" =
+      golangCarvedOut.evaluates && !(golangCarvedOut.isEnabled "golang");
+    "helm is enabled by the server-tools group" = serverToolsGroup.isEnabled "helm";
+    "emacs is enabled by the desktop-applications group" = desktopGroup.isEnabled "emacs";
+    "emacs can be enabled on its own" = emacsAlone.isEnabled "emacs";
+    "emacs can be carved out of the desktop-applications group" =
+      emacsCarvedOut.evaluates && !(emacsCarvedOut.isEnabled "emacs");
+    "obsidian is enabled by the desktop-applications group" = desktopGroup.isEnabled "obsidian";
+    "jankyborders can be enabled on any platform" = jankyOn.isEnabled "jankyborders";
+    "zsh is enabled by the terminal group" = terminalGroup.isEnabled "zsh";
+    "zsh can be carved out of the terminal group" =
+      zshCarvedOut.evaluates && !(zshCarvedOut.isEnabled "zsh");
+    "zsh is off without the terminal group" = zshIdle.evaluates && !(zshIdle.isEnabled "zsh");
+    "zsh can be enabled explicitly" = zshExplicit.isEnabled "zsh";
+    "zsh settings keep their names and defaults" =
+      zshExplicit.evaluates
+      && !zshExplicit.hm.config.zsh.autoAttachToTmux
+      && zshExplicit.hm.config.zsh.vaultPath == null
+      && zshExplicit.hm.config.zsh.tmuxAttachSession == "default"
+      && map (s: s.name) zshExplicit.hm.config.zsh.tmuxBootstrapSessions == [ "default" ];
+  };
 }
