@@ -123,16 +123,6 @@ in
         autoStart = true;
       };
 
-      uptime-kuma = {
-        image = "louislam/uptime-kuma:2.5.7";
-        volumes = [
-          "/home/vera/appdata/uptime-kuma:/app/data"
-        ];
-        ports = [
-          "3001:3001"
-        ];
-      };
-
       plex-media-server = {
         image = "plexinc/pms-docker:1.43.5.11079-b3b13e506";
         ports = [
