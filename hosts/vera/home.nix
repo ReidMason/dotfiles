@@ -1,4 +1,9 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 {
   home.username = "vera";
   home.homeDirectory = "/home/vera";
@@ -7,7 +12,7 @@
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 
-  home.packages = [];
+  home.packages = [ ];
 
   python.enable = true;
 
