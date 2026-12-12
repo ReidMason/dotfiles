@@ -23,6 +23,7 @@ inputs.home-manager.lib.homeManagerConfiguration {
   };
   modules = [
     inputs.tmux-sessions.homeManagerModules.default
+    inputs.rex.homeManagerModules.default
     hostModule
     ../home-manager
   ];

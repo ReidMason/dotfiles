@@ -18,5 +18,7 @@
 
   terminal.enable = true;
 
+  rex-server.enable = true;
+
   nixpkgs.config.allowUnfree = true;
 }

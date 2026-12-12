@@ -10,3 +10,7 @@ _Avoid_: category, bundle
 
 **Host**:
 A machine's configuration, which chooses which Groups and Apps are enabled.
+
+**Rex server**:
+The Rex process on a Host that holds the sessions you connect to.
+_Avoid_: Rex host (clashes with Host)
