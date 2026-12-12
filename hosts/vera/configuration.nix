@@ -63,31 +63,6 @@ in
     };
   };
 
-  # Mount nfs shares
-  fileSystems = {
-    "/mnt/fern/plex" = {
-      device = "fern.lan:/mnt/user/Plex";
-      fsType = "nfs";
-    };
-
-    "/home/vera/export/appdata" = {
-      device = "/home/vera/appdata";
-      fsType = "none";
-      options = [ "bind" ];
-    };
-  };
-
-  # Configure NFS server
-  services.nfs.server = {
-    enable = true;
-    # fixed rpc.statd port; for firewall
-    lockdPort = 4001;
-    mountdPort = 4002;
-    statdPort = 4000;
-    extraNfsdConfig = "";
-    exports = "/home/vera/export/appdata fern.lan(sec=sys,ro,no_root_squash)";
-  };
-
   # Docker setup
   virtualisation.docker = {
     enable = true;
@@ -97,13 +72,6 @@ in
   virtualisation.oci-containers = {
     backend = "docker";
     containers = {
-      portainer-agent = {
-        image = "portainer/agent:2.45.2-alpine";
-        ports = [ "9001:9001" ];
-        volumes = [ "/var/run/docker.sock:/var/run/docker.sock" ];
-        autoStart = true;
-      };
-
       tailscale = {
         image = "tailscale/tailscale:v1.104.2";
         hostname = "Vera";
@@ -122,36 +90,6 @@ in
         };
         autoStart = true;
       };
-
-      # plex-media-server = {
-        # image = "plexinc/pms-docker:1.43.5.11079-b3b13e506";
-        # ports = [
-          # "32400:32400/tcp"
-          # "3005:3005/tcp"
-          # "8324:8324/tcp"
-          # "32469:32469/tcp"
-          # "1900:1900/udp"
-          # "32410:32410/udp"
-          # "32412:32412/udp"
-          # "32413:32413/udp"
-          # "32414:32414/udp"
-        # ];
-        # volumes = [
-          # "/home/vera/appdata/plex-media-server:/config"
-          # "/tmp/:/transcode"
-          # "/mnt/fern/plex:/data"
-        # ];
-        # environment = {
-          # VERSION = "docker";
-          # TZ = "Europe/London";
-          # UMASK = "000";
-          # PLEX_UID = "1000";
-          # ALLOWED_NETWORKS = "10.128.20.0/24";
-        # };
-        # extraOptions = [
-          # "--hostname=vera"
-        # ];
-      # };
     };
   };
 
@@ -216,22 +154,6 @@ in
   networking.firewall = {
     enable = true;
     trustedInterfaces = [ "docker0" ];
-    allowedTCPPorts = [
-      111
-      2049
-      4000
-      4001
-      4002
-      20048
-    ];
-    allowedUDPPorts = [
-      111
-      2049
-      4000
-      4001
-      4002
-      20048
-    ];
   };
 
   # This value determines the NixOS release from which the default
