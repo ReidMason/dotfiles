@@ -20,5 +20,7 @@
 
   rex-server.enable = true;
 
+  gh.enable = true;
+
   nixpkgs.config.allowUnfree = true;
 }
