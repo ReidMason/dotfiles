@@ -20,6 +20,8 @@
 
   rex-server.enable = true;
 
+  ssh.enable = true;
+
   gh.enable = true;
 
   nixpkgs.config.allowUnfree = true;

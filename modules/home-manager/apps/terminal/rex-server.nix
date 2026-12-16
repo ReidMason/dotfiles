@@ -11,9 +11,5 @@ _:
         hostname = "vera-rex";
       };
     };
-    programs.ssh = {
-      enable = true;
-      enableDefaultConfig = false;
-    };
   };
 }
