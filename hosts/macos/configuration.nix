@@ -53,6 +53,7 @@
 
   homebrew = {
     enable = true;
+    brews = [ "macmon" ];
     casks = [
       "rex-app"
       "vorssaint"
