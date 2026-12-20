@@ -64,6 +64,9 @@ in
         frontend-design = ../../../../configs/claude/skills/frontend-design;
         unslop = ../../../../configs/claude/skills/unslop;
         start-task = ../../../../configs/claude/skills/start-task;
+        impeccable = "${inputs.impeccable}/plugin/skills/impeccable";
+        shadcn = "${inputs.shadcn-ui}/skills/shadcn";
+        web-component-design = "${inputs.wshobson-agents}/plugins/ui-design/skills/web-component-design";
       }
       // lib.listToAttrs (
         map (name: {

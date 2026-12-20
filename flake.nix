@@ -13,6 +13,18 @@
       url = "github:mattpocock/skills";
       flake = false;
     };
+    impeccable = {
+      url = "github:pbakaus/impeccable";
+      flake = false;
+    };
+    shadcn-ui = {
+      url = "github:shadcn-ui/ui";
+      flake = false;
+    };
+    wshobson-agents = {
+      url = "github:wshobson/agents";
+      flake = false;
+    };
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
     nix-darwin = {
       url = "github:LnL7/nix-darwin/nix-darwin-26.11";
