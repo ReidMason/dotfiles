@@ -16,6 +16,8 @@
 
   python.enable = true;
 
+  node.enable = true;
+
   terminal.enable = true;
 
   rex-server.enable = true;
