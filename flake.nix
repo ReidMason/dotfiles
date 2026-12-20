@@ -71,47 +71,10 @@
         { host, system }: utils.darwin-config-builder { inherit inputs host system; };
 
       # Flake attribute name → { system, host ? name, specialArgs ? {} }. One row per machine for both NixOS and home-manager.
-      githubRunnerPkgs = import nixpkgs-unstable {
-        system = "x86_64-linux";
-        config.allowUnfree = true;
-      };
-      mkGithubRunnerArgs = env: {
-        inherit env;
-        pkgs-unstable = githubRunnerPkgs;
-      };
-
       linuxHosts = [
-        {
-          name = "linux";
-          system = "x86_64-linux";
-        }
-        {
-          name = "nix-playground";
-          system = "x86_64-linux";
-        }
         {
           name = "vera";
           system = "x86_64-linux";
-        }
-        {
-          name = "mona";
-          system = "aarch64-linux";
-        }
-        {
-          name = "nia";
-          system = "x86_64-linux";
-        }
-        {
-          name = "github-runner-dev";
-          host = "github-runner";
-          system = "x86_64-linux";
-          specialArgs = mkGithubRunnerArgs "dev";
-        }
-        {
-          name = "github-runner-prod";
-          host = "github-runner";
-          system = "x86_64-linux";
-          specialArgs = mkGithubRunnerArgs "prod";
         }
         {
           name = "work-laptop";
