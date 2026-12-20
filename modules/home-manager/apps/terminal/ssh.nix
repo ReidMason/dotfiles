@@ -11,6 +11,10 @@ _:
         hostname = "fern.internal";
         user = "root";
       };
+      matchBlocks.ivy = {
+        hostname = "ivy.internal";
+        user = "root";
+      };
     };
   };
 }
