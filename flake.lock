@@ -54,6 +54,22 @@
         "type": "github"
       }
     },
+    "impeccable": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797669654,
+        "narHash": "sha256-aufFYwd54O/VUG3zHnJk5uCR5YuPcij7rtWRdbZQY2c=",
+        "owner": "pbakaus",
+        "repo": "impeccable",
+        "rev": "46fe6de8d5e75961bf8c950f2b6126ca9044c7a6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pbakaus",
+        "repo": "impeccable",
+        "type": "github"
+      }
+    },
     "mattpocock-skills": {
       "flake": false,
       "locked": {
@@ -213,6 +229,7 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
+        "impeccable": "impeccable",
         "mattpocock-skills": "mattpocock-skills",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
@@ -220,7 +237,25 @@
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "rex": "rex",
-        "tmux-sessions": "tmux-sessions"
+        "shadcn-ui": "shadcn-ui",
+        "tmux-sessions": "tmux-sessions",
+        "wshobson-agents": "wshobson-agents"
+      }
+    },
+    "shadcn-ui": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797616087,
+        "narHash": "sha256-hIbgT/Ms75GBM2Px3KybhHAWnaSlp3a/9aWuhFVRF64=",
+        "owner": "shadcn-ui",
+        "repo": "ui",
+        "rev": "b37b8de86abf8da35698ac8a0249118959330ed6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "shadcn-ui",
+        "repo": "ui",
+        "type": "github"
       }
     },
     "tmux-sessions": {
@@ -238,6 +273,22 @@
       "original": {
         "owner": "ReidMason",
         "repo": "tmux-sessions",
+        "type": "github"
+      }
+    },
+    "wshobson-agents": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797269686,
+        "narHash": "sha256-gva8Zc1N6qYBo73RaIx7JVMYnUEW6ogxVYCEfrWf+og=",
+        "owner": "wshobson",
+        "repo": "agents",
+        "rev": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+        "type": "github"
+      },
+      "original": {
+        "owner": "wshobson",
+        "repo": "agents",
         "type": "github"
       }
     }
