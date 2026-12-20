@@ -24,5 +24,7 @@
 
   gh.enable = true;
 
+  chromium.enable = true;
+
   nixpkgs.config.allowUnfree = true;
 }

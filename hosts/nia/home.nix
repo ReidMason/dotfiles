@@ -10,7 +10,6 @@
   home.packages = [];
 
   firefox.enable = true;
-  chromium.enable = true;
   terminal.enable = true;
   hyprland.enable = true;
 
