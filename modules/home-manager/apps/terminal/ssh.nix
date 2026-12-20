@@ -7,13 +7,13 @@ _:
     programs.ssh = {
       enable = true;
       enableDefaultConfig = false;
-      matchBlocks.fern = {
-        hostname = "fern.internal";
-        user = "root";
+      settings.fern = {
+        HostName = "fern.internal";
+        User = "root";
       };
-      matchBlocks.ivy = {
-        hostname = "ivy.internal";
-        user = "root";
+      settings.ivy = {
+        HostName = "ivy.internal";
+        User = "root";
       };
     };
   };
