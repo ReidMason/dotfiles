@@ -33,6 +33,12 @@ let
     fi
   '';
 
+  unslopUi = pkgs.runCommand "unslop-ui" { } ''
+    cp -r ${inputs.unslop-ui}/skills/unslop $out
+    chmod -R u+w $out
+    sed -i 's/^name: unslop$/name: unslop-ui/' $out/SKILL.md
+  '';
+
   mattpocockSkills = inputs.mattpocock-skills;
 
   mattpocockBuckets = [
@@ -63,6 +69,7 @@ in
       skills = {
         frontend-design = ../../../../configs/claude/skills/frontend-design;
         unslop = ../../../../configs/claude/skills/unslop;
+        unslop-ui = unslopUi;
         start-task = ../../../../configs/claude/skills/start-task;
         impeccable = "${inputs.impeccable}/plugin/skills/impeccable";
         shadcn = "${inputs.shadcn-ui}/skills/shadcn";

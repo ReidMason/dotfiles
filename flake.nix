@@ -17,6 +17,10 @@
       url = "github:pbakaus/impeccable";
       flake = false;
     };
+    unslop-ui = {
+      url = "github:heydamir/unslop";
+      flake = false;
+    };
     shadcn-ui = {
       url = "github:shadcn-ui/ui";
       flake = false;

@@ -239,6 +239,7 @@
         "rex": "rex",
         "shadcn-ui": "shadcn-ui",
         "tmux-sessions": "tmux-sessions",
+        "unslop-ui": "unslop-ui",
         "wshobson-agents": "wshobson-agents"
       }
     },
@@ -273,6 +274,22 @@
       "original": {
         "owner": "ReidMason",
         "repo": "tmux-sessions",
+        "type": "github"
+      }
+    },
+    "unslop-ui": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797606060,
+        "narHash": "sha256-onlF8w/G19yL3MmaMkrnzWuy9pwCxE+ydWaqx/1LbyE=",
+        "owner": "heydamir",
+        "repo": "unslop",
+        "rev": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "heydamir",
+        "repo": "unslop",
         "type": "github"
       }
     },
