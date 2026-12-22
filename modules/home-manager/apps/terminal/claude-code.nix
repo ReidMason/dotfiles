@@ -82,7 +82,7 @@ in
         }) mattpocockSkillNames
       );
       settings = {
-        model = "sonnet";
+        model = "opus";
         effortLevel = "medium";
         autoMemoryEnabled = false;
         theme = "dark";
