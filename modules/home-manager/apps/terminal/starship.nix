@@ -14,7 +14,6 @@
         add_newline = false;
         format = pkgs.lib.concatStrings [
           "$hostname"
-          "$hostfile"
           "$directory"
           "$nix_shell"
           "$git_branch"
@@ -44,11 +43,11 @@
         git_status = {
           format = "([$ahead_behind]($style))";
           ahead = "[⇡$count](green)";
-          diverged = "[⇡$ahead_count(green)][⇣$behind_count(red)]";
-          behind = "[⇣$count(red)]";
+          diverged = "[⇡$ahead_count](green)[⇣$behind_count](red)";
+          behind = "[⇣$count](red)";
         };
         git_state = {
-          format = "\([$state( $progress_current/$progress_total)]($style)\) ";
+          format = "\\([$state( $progress_current/$progress_total)]($style)\\) ";
           style = "bright-black";
         };
         git_metrics = {
@@ -64,7 +63,7 @@
           format = "[$symbol($version )]($style)";
         };
         python = {
-          format = "[$symbol$pyenv_prefix($version )(\($virtualenv\) )]($style)";
+          format = "[$symbol$pyenv_prefix($version )(\\($virtualenv\\) )]($style)";
         };
       };
     };
