@@ -39,16 +39,6 @@ let
     sed -i 's/^name: unslop$/name: unslop-ui/' $out/SKILL.md
   '';
 
-  impeccableHook = timeout: statusMessage: {
-    hooks = [
-      {
-        type = "command";
-        command = "sh ${config.home.homeDirectory}/.claude/skills/impeccable/scripts/impeccable hook";
-        inherit timeout statusMessage;
-      }
-    ];
-  };
-
   mattpocockSkills = inputs.mattpocock-skills;
 
   mattpocockBuckets = [
@@ -108,11 +98,6 @@ in
           command = "${statuslineScript}";
           padding = 0;
         };
-        hooks.SessionStart = [ (impeccableHook 5 "Preparing build session") ];
-        hooks.PostToolUse = [
-          (impeccableHook 5 "Checking UI changes" // { matcher = "Edit|Write"; })
-        ];
-        hooks.Stop = [ (impeccableHook 30 "Design deep pass") ];
         hooks.PreToolUse = [
           {
             matcher = "Bash";
