@@ -18,6 +18,8 @@
 
   node.enable = true;
 
+  golang.enable = true;
+
   terminal.enable = true;
 
   rex-server.enable = true;
