@@ -1,6 +1,6 @@
 {
   pkgs,
-  pkgs-unstable,
+  pkgs-master,
   config,
   lib,
   inputs,
@@ -64,7 +64,7 @@ in
   config = {
     programs.claude-code = {
       enable = true;
-      package = pkgs-unstable.claude-code;
+      package = pkgs-master.claude-code;
       context = ../../../../configs/claude/CLAUDE.md;
       skills = {
         frontend-design = ../../../../configs/claude/skills/frontend-design;

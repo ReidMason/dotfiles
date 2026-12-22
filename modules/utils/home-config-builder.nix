@@ -15,11 +15,17 @@ let
     };
   pkgs = mkPkgs inputs.nixpkgs;
   pkgs-unstable = mkPkgs inputs.nixpkgs-unstable;
+  pkgs-master = mkPkgs inputs.nixpkgs-master;
 in
 inputs.home-manager.lib.homeManagerConfiguration {
   inherit pkgs;
   extraSpecialArgs = {
-    inherit inputs pkgs pkgs-unstable;
+    inherit
+      inputs
+      pkgs
+      pkgs-unstable
+      pkgs-master
+      ;
   };
   modules = [
     inputs.tmux-sessions.homeManagerModules.default

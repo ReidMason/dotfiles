@@ -4,6 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs-master.url = "github:NixOS/nixpkgs/master";
     tmux-sessions.url = "github:ReidMason/tmux-sessions";
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
