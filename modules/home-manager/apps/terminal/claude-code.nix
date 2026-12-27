@@ -71,6 +71,7 @@ in
         unslop = ../../../../configs/claude/skills/unslop;
         unslop-ui = unslopUi;
         start-task = ../../../../configs/claude/skills/start-task;
+        rex = ../../../../configs/claude/skills/rex;
         impeccable = "${inputs.impeccable}/plugin/skills/impeccable";
         shadcn = "${inputs.shadcn-ui}/skills/shadcn";
         web-component-design = "${inputs.wshobson-agents}/plugins/ui-design/skills/web-component-design";
@@ -98,6 +99,17 @@ in
           command = "${statuslineScript}";
           padding = 0;
         };
+        hooks.SessionStart = [
+          {
+            hooks = [
+              {
+                type = "command";
+                command = "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'";
+                timeout = 5;
+              }
+            ];
+          }
+        ];
         hooks.PreToolUse = [
           {
             matcher = "Bash";
