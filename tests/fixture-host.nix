@@ -140,6 +140,7 @@ let
     "herdr"
     "hyperfine"
     "iperf"
+    "jq"
     "just"
     "kubectl"
     "neovim"
