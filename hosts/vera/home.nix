@@ -21,6 +21,7 @@
   golang.enable = true;
 
   terminal.enable = true;
+  helm.enable = true;
 
   rex-server.enable = true;
 
