@@ -19,6 +19,7 @@
   node.enable = true;
 
   golang.enable = true;
+  rust.enable = true;
 
   terminal.enable = true;
   helm.enable = true;
