@@ -127,3 +127,26 @@ Which modifier belongs to which domain. Inside → outside.
 | `Alt` + `Shift` + `hjkl` | Move window              |
 | `Alt` + `Tab`            | Workspace back-and-forth |
 | Corne Raise + `1–9`      | Workspaces (infrequent)  |
+
+---
+
+## Linux desktop (Hyprland)
+
+| Modifier                       | Use                               |
+| ------------------------------ | --------------------------------- |
+| `Alt` + `hjkl`                 | Focus window                      |
+| `Alt` + `Shift` + `hjkl`       | Move window                       |
+| `Alt` + `-` / `=`              | Narrower / wider column           |
+| `Alt` + `,` / `.`              | Stack into / out of a column      |
+| `Alt` + `F`                    | Fullscreen                        |
+| `Alt` + `Shift` + `F`          | Toggle floating                   |
+| `Alt` + `yuiop`                | Workspace 1–5                     |
+| `Alt` + `Shift` + `yuiop`      | Move window to workspace 1–5      |
+| `Alt` + `Tab`                  | Workspace back-and-forth          |
+| `Alt` + `Shift` + `Tab`        | Move workspace to next monitor    |
+| `Alt` + `Return` / `Space`     | Ghostty / launcher                |
+| `Alt` + `B` / `Q`              | Zen / close window                |
+| `Alt` + `S` / `V`              | Control centre / clipboard        |
+| `Alt` + `Shift` + `S`          | Screenshot a region               |
+| `Alt` + `Escape`               | Lock                              |
+| `Alt` + `Shift` + `Escape`     | Log out                           |

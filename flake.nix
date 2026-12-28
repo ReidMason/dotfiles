@@ -30,6 +30,11 @@
       url = "github:wshobson/agents";
       flake = false;
     };
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
     nix-darwin = {
       url = "github:LnL7/nix-darwin/nix-darwin-26.11";
@@ -79,6 +84,10 @@
       linuxHosts = [
         {
           name = "vera";
+          system = "x86_64-linux";
+        }
+        {
+          name = "desktop-vm";
           system = "x86_64-linux";
         }
         {

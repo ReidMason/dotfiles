@@ -15,6 +15,10 @@ _:
         HostName = "ivy.internal";
         User = "root";
       };
+      settings.desktop-vm = {
+        HostName = "10.128.20.44";
+        User = "reid";
+      };
     };
   };
 }

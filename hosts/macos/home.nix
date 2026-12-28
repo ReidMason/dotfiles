@@ -19,6 +19,7 @@
   emacs.enable = false;
 
   firefox.enable = false;
+  zen.enable = false;
   chromium.enable = false;
   terminal.enable = true;
   server-tools.enable = true;
