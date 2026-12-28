@@ -50,6 +50,8 @@ in
     cudaSupport = true;
     cudaPackages = pkgs.cudaPackages_12;
   };
+  # The web UI rejects changes from any address but localhost by default
+  services.sunshine.settings.csrf_allowed_origins = "https://10.128.20.44";
 
   # Sunshine needs a running session, and nobody is at the machine to log in
   services.greetd.settings.initial_session = {
