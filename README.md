@@ -145,5 +145,5 @@ Which modifier belongs to which domain. Inside → outside.
 | `Alt` + `Tab`                  | Workspace back-and-forth          |
 | `Alt` + `Shift` + `Tab`        | Move workspace to next monitor    |
 | `Alt` + `Return` / `Space`     | Ghostty / launcher                |
-| `Alt` + `B` / `Q`              | Firefox / close window            |
+| `Alt` + `B` / `Q`              | Zen / close window                |
 | `Alt` + `Shift` + `Escape`     | Log out                           |

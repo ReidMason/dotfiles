@@ -10,7 +10,7 @@
 
   hyprland.enable = true;
   ghostty.enable = true;
-  firefox.enable = true;
+  zen.enable = true;
 
   dotfilesDir = "${config.home.homeDirectory}/repos/dotfiles";
 

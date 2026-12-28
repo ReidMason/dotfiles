@@ -28,7 +28,7 @@ end
 
 hl.bind("ALT + Return", run("ghostty"))
 hl.bind("ALT + Space", run("fuzzel"))
-hl.bind("ALT + B", run("firefox"))
+hl.bind("ALT + B", run("zen-beta"))
 hl.bind("ALT + Q", hl.dsp.window.close())
 hl.bind("ALT + SHIFT + Escape", hl.dsp.exit())
 
