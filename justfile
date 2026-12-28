@@ -32,21 +32,21 @@ doom-sync:
 
 # ── Deploy ────────────────────────────────────────────────────────────────────
 
-# Stage dotfiles and switch home-manager config for a flake host
+# Stage dotfiles and switch home-manager config for a flake host (defaults to this machine)
 [group('deploy')]
-home $host:
+home $host=`hostname -s`:
   git add .
   home-manager switch --flake .#$host
 
-# Stage dotfiles and rebuild NixOS for a flake host
+# Stage dotfiles and rebuild NixOS for a flake host (defaults to this machine)
 [group('deploy')]
-nixos $host:
+nixos $host=`hostname -s`:
   git add .
   sudo nixos-rebuild switch --flake .#$host
 
-# Stage dotfiles and switch nix-darwin for a flake host
+# Stage dotfiles and switch nix-darwin for a flake host (defaults to this machine)
 [group('deploy')]
-darwin $host:
+darwin $host=`hostname -s`:
   git add .
   sudo nix run nix-darwin -- switch --flake .#$host
 
