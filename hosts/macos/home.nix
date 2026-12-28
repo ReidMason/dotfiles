@@ -19,6 +19,7 @@
   emacs.enable = false;
 
   firefox.enable = false;
+  chromium.enable = false;
   terminal.enable = true;
   server-tools.enable = true;
   ansible.enable = false;

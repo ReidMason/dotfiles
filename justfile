@@ -1,3 +1,5 @@
+current_host := if os() == "macos" { "macos" } else { `hostname -s` }
+
 # Show grouped list of available recipes
 default:
   @just --list
@@ -32,21 +34,21 @@ doom-sync:
 
 # ── Deploy ────────────────────────────────────────────────────────────────────
 
-# Stage dotfiles and switch home-manager config for a flake host
+# Stage dotfiles and switch home-manager config for a flake host (defaults to this machine)
 [group('deploy')]
-home $host:
+home $host=current_host:
   git add .
   home-manager switch --flake .#$host
 
-# Stage dotfiles and rebuild NixOS for a flake host
+# Stage dotfiles and rebuild NixOS for a flake host (defaults to this machine)
 [group('deploy')]
-nixos $host:
+nixos $host=current_host:
   git add .
   sudo nixos-rebuild switch --flake .#$host
 
-# Stage dotfiles and switch nix-darwin for a flake host
+# Stage dotfiles and switch nix-darwin for a flake host (defaults to this machine)
 [group('deploy')]
-darwin $host:
+darwin $host=current_host:
   git add .
   sudo nix run nix-darwin -- switch --flake .#$host
 

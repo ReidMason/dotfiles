@@ -15,6 +15,8 @@
     "flakes"
   ];
 
+  networking.hostName = "work-laptop";
+
   wsl.enable = true;
   wsl.defaultUser = "nixos";
   wsl.docker-desktop.enable = true;
