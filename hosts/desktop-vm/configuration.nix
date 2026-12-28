@@ -1,4 +1,13 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  utils,
+  ...
+}:
+let
+  gpu = "/dev/dri/nvidia-card";
+  gpuUnit = "${utils.escapeSystemdPath gpu}.device";
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -32,9 +41,9 @@
 
   # Ignore the Proxmox virtual display; AQ_DRM_DEVICES can't take PCI paths because it splits on colons
   services.udev.extraRules = ''
-    SUBSYSTEM=="drm", KERNEL=="card*", SUBSYSTEMS=="pci", ATTRS{vendor}=="0x10de", SYMLINK+="dri/nvidia-card"
+    SUBSYSTEM=="drm", KERNEL=="card*", SUBSYSTEMS=="pci", ATTRS{vendor}=="0x10de", SYMLINK+="dri/nvidia-card", TAG+="systemd"
   '';
-  environment.sessionVariables.AQ_DRM_DEVICES = "/dev/dri/nvidia-card";
+  environment.sessionVariables.AQ_DRM_DEVICES = gpu;
 
   # CUDA 13 dropped Pascal, which NVENC streaming on the GTX 1070 needs
   services.sunshine.package = pkgs.sunshine.override {
@@ -46,6 +55,11 @@
   services.greetd.settings.initial_session = {
     command = "start-hyprland";
     user = "reid";
+  };
+  # Autologin otherwise beats the NVIDIA driver and Hyprland aborts
+  systemd.services.greetd = {
+    wants = [ gpuUnit ];
+    after = [ gpuUnit ];
   };
 
   users.users.reid = {
