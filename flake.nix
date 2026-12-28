@@ -82,6 +82,10 @@
           system = "x86_64-linux";
         }
         {
+          name = "desktop-vm";
+          system = "x86_64-linux";
+        }
+        {
           name = "work-laptop";
           system = "x86_64-linux";
           specialArgs = {
