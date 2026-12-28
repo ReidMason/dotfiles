@@ -22,12 +22,34 @@ hl.config({
 
 hl.animation({ leaf = "global", enabled = true, speed = 2.5, bezier = "default" })
 
+for workspace = 1, 5 do
+    hl.workspace_rule({ workspace = tostring(workspace), persistent = true })
+end
+
+hl.window_rule({
+    match = { class = "dev.noctalia.Noctalia" },
+    float = true,
+    size = "monitor_w*0.5625 monitor_h*0.85",
+})
+
+hl.on("hyprland.start", function()
+    hl.exec_cmd("noctalia")
+end)
+
 local function run(command)
     return hl.dsp.exec_cmd(command)
 end
 
+local function noctalia(command)
+    return run("noctalia msg " .. command)
+end
+
 hl.bind("ALT + Return", run("ghostty"))
-hl.bind("ALT + Space", run("fuzzel"))
+hl.bind("ALT + Space", noctalia("panel-toggle launcher"))
+hl.bind("ALT + S", noctalia("panel-toggle control-center"))
+hl.bind("ALT + V", noctalia("panel-toggle clipboard"))
+hl.bind("ALT + SHIFT + S", noctalia("screenshot-region"))
+hl.bind("ALT + Escape", noctalia("session lock"))
 hl.bind("ALT + B", run("zen-beta"))
 hl.bind("ALT + Q", hl.dsp.window.close())
 hl.bind("ALT + SHIFT + Escape", hl.dsp.exit())

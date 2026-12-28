@@ -9,6 +9,7 @@
   terminal.enable = true;
 
   hyprland.enable = true;
+  noctalia.enable = true;
   ghostty.enable = true;
   zen.enable = true;
 
