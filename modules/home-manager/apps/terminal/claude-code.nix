@@ -70,7 +70,6 @@ in
         frontend-design = ../../../../configs/claude/skills/frontend-design;
         unslop = ../../../../configs/claude/skills/unslop;
         unslop-ui = unslopUi;
-        start-task = ../../../../configs/claude/skills/start-task;
         rex = ../../../../configs/claude/skills/rex;
         impeccable = "${inputs.impeccable}/plugin/skills/impeccable";
         shadcn = "${inputs.shadcn-ui}/skills/shadcn";
