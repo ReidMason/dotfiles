@@ -26,8 +26,6 @@
     home = "/Users/reid";
   };
 
-  networking.hostName = "macos";
-
   system.primaryUser = "reid";
 
   system.defaults = {
