@@ -20,6 +20,8 @@ hl.config({
     },
 })
 
+hl.animation({ leaf = "global", enabled = true, speed = 2.5, bezier = "default" })
+
 local function run(command)
     return hl.dsp.exec_cmd(command)
 end
