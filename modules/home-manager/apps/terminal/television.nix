@@ -1,4 +1,4 @@
-{ pkgs-unstable, config, lib, ... }:
+{ pkgs, config, lib, ... }:
 {
   name = "television";
   label = "Television";
@@ -8,7 +8,7 @@
 
     programs.television = {
       enable = true;
-      package = pkgs-unstable.television;
+      package = pkgs.television;
       enableZshIntegration = true;
       channels = {
         sesh = {
