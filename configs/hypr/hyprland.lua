@@ -52,7 +52,7 @@ hl.bind("ALT + SHIFT + S", noctalia("screenshot-region"))
 hl.bind("ALT + Escape", noctalia("session lock"))
 hl.bind("ALT + B", run("zen-beta"))
 hl.bind("ALT + Q", hl.dsp.window.close())
-hl.bind("ALT + SHIFT + Escape", hl.dsp.exit())
+hl.bind("ALT + SHIFT + Escape", noctalia("panel-toggle session"))
 
 hl.bind("ALT + H", hl.dsp.focus({ direction = "left" }))
 hl.bind("ALT + J", hl.dsp.focus({ direction = "down" }))

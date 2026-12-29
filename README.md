@@ -149,4 +149,4 @@ Which modifier belongs to which domain. Inside → outside.
 | `Alt` + `S` / `V`              | Control centre / clipboard        |
 | `Alt` + `Shift` + `S`          | Screenshot a region               |
 | `Alt` + `Escape`               | Lock                              |
-| `Alt` + `Shift` + `Escape`     | Log out                           |
+| `Alt` + `Shift` + `Escape`     | Session menu (log out, reboot)    |
