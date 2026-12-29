@@ -6,5 +6,6 @@
   config.programs.noctalia = {
     enable = true;
     package = pkgs-unstable.noctalia;
+    settings.lockscreen.enabled = false;
   };
 }

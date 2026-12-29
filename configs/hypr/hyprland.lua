@@ -17,6 +17,7 @@ hl.config({
     misc = {
         force_default_wallpaper = 0,
         disable_hyprland_logo = true,
+        allow_session_lock_restore = true,
     },
 })
 
@@ -49,10 +50,10 @@ hl.bind("ALT + Space", noctalia("panel-toggle launcher"))
 hl.bind("ALT + S", noctalia("panel-toggle control-center"))
 hl.bind("ALT + V", noctalia("panel-toggle clipboard"))
 hl.bind("ALT + SHIFT + S", noctalia("screenshot-region"))
-hl.bind("ALT + Escape", noctalia("session lock"))
+hl.bind("SUPER + L", run("pidof hyprlock || hyprlock"))
 hl.bind("ALT + B", run("zen-beta"))
 hl.bind("ALT + Q", hl.dsp.window.close())
-hl.bind("ALT + SHIFT + Escape", hl.dsp.exit())
+hl.bind("ALT + SHIFT + Escape", noctalia("panel-toggle session"))
 
 hl.bind("ALT + H", hl.dsp.focus({ direction = "left" }))
 hl.bind("ALT + J", hl.dsp.focus({ direction = "down" }))

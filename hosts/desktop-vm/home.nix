@@ -10,6 +10,7 @@
 
   hyprland.enable = true;
   noctalia.enable = true;
+  hyprlock.enable = true;
   ghostty.enable = true;
   zen.enable = true;
 
