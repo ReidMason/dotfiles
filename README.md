@@ -148,5 +148,5 @@ Which modifier belongs to which domain. Inside → outside.
 | `Alt` + `B` / `Q`              | Zen / close window                |
 | `Alt` + `S` / `V`              | Control centre / clipboard        |
 | `Alt` + `Shift` + `S`          | Screenshot a region               |
-| `Alt` + `Escape`               | Lock                              |
+| `Super` + `L`                  | Lock                              |
 | `Alt` + `Shift` + `Escape`     | Session menu (log out, reboot)    |
