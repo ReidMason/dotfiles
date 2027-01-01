@@ -32,5 +32,7 @@
 
   chromium.enable = true;
 
+  dotfilesDir = "${config.home.homeDirectory}/repos/dotfiles";
+
   nixpkgs.config.allowUnfree = true;
 }
